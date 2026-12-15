@@ -12,20 +12,30 @@ jobs:
     timeout-minutes: 3
 
     steps:
-      - name: Check timestamp
-        run: date -u
+      - name: Check out the repository
+        uses: actions/checkout@v6
 
-      - name: Check DNS resolution
-        run: |
-          getent ahosts ssbd.riken.jp || true
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
 
-      - name: Check HTTPS connectivity
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Check service connectivity
         run: |
-          curl \
-            --verbose \
-            --connect-timeout 10 \
-            --max-time 20 \
-            --location \
-            --output /dev/null \
-            --write-out '\nHTTP status: %{http_code}\nRemote IP: %{remote_ip}\nDNS lookup: %{time_namelookup}s\nTCP connect: %{time_connect}s\nTLS handshake: %{time_appconnect}s\nTotal time: %{time_total}s\n' \
-            https://ssbd.riken.jp/
+          python scripts/check_services.py \
+            --config config/services.yml \
+            --output status.json \
+            --observer github-actions
+
+      - name: Display observation
+        run: cat status.json
+
+      - name: Upload observation
+        uses: actions/upload-artifact@v7
+        with:
+          name: status
+          path: status.json
+          if-no-files-found: error
