@@ -184,7 +184,8 @@ h1 {
 }
 
 .main-copy > h2,
-.intro-video h2 {
+.intro-video h2,
+.bioimagram h2 {
   margin: 0 0 0.5rem;
   font-size: 1.45rem;
   letter-spacing: -0.02em;
@@ -215,9 +216,20 @@ h1 {
   border: 0;
 }
 
-.intro-video p {
+.intro-video p,
+.bioimagram p {
   margin: 0.5rem 0 0;
   font-size: 0.875rem;
+}
+
+.bioimagram .instagram-media,
+.bioimagram iframe {
+  box-sizing: border-box;
+  /* Override the embed script's inline sizing within the sidebar. */
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
 }
 
 @media (max-width: 42rem) {
