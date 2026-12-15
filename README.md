@@ -73,16 +73,20 @@ non-zero exit code.
 
 ### GitHub Actions
 
-In the repository's **Actions** tab, select **Check SSBD services**, then
-**Run workflow**. The workflow runs on manual dispatch. It uses the observer
-`github-actions`, prints the JSON in the **Display observation** step, and
-attaches `status.json` in the **status** artifact on the run summary.
+**Check SSBD services** is scheduled every 30 minutes, at minutes 07 and 37 of
+each hour (UTC). GitHub Actions may delay scheduled runs.
+[GitHub Actions scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
-The workflow also publishes the report with the built-in `GITHUB_TOKEN` and
-`contents: write` permission. The first publication creates the orphan
-`status` branch with only `status.json`. Each later publication appends a commit
-to that branch with a fast-forward push. The `main` branch holds the source code
-and portal content, and publication updates only `status`.
+To run it manually, open the repository's **Actions** tab, select
+**Check SSBD services**, then choose **Run workflow**. Both triggers use the
+observer `github-actions`, print the JSON in the **Display observation** step,
+and attach `status.json` in the **status** artifact on the run summary.
+
+The `main` branch holds the source code and portal content. The separate orphan
+`status` branch contains only the generated `status.json`. The workflow
+creates that branch on first publication and appends later reports with
+fast-forward pushes using the built-in `GITHUB_TOKEN` and `contents: write`
+permission.
 
 Workflow runs queue so only one run can publish at a time. Reports that include
 unreachable services are published. If the checker exits with an error, the
