@@ -1,0 +1,15 @@
+<section aria-labelledby="service-status">
+  <h1 id="service-status">Service Status</h1>
+  <p class="section-intro">External connectivity observations from a GitHub Actions runner.</p>
+  <div class="status-grid">
+    <div class="status-panel" id="monitoring" data-endpoint="{{ site.status_endpoint | escape }}">
+      <ul class="service-list" id="service-list" aria-label="Monitored services" hidden></ul>
+      <p class="observation" id="observation" role="status">Service status unknown. Enable JavaScript to load the latest observation.</p>
+    </div>
+    <aside class="announcement" aria-labelledby="announcement-heading">
+      <h2 id="announcement-heading">Service announcement</h2>
+      {% capture announcement %}{% include announcement.md %}{% endcapture %}
+      {{ announcement | markdownify }}
+    </aside>
+  </div>
+</section>

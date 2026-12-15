@@ -1,0 +1,18 @@
+title: SSBD Portal
+description: A platform for sharing and reusing bioimaging data.
+url: https://openssbd.github.io
+baseurl: ""
+theme: null
+status_endpoint: https://raw.githubusercontent.com/openssbd/openssbd.github.io/status/status.json
+
+exclude:
+  - .github
+  - config
+  - scripts
+  - tests
+  - requirements.txt
+  - status.json
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

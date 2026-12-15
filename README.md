@@ -2,6 +2,34 @@
 
 SSBD Portal and Service Status
 
+## Portal
+
+The single-page Jekyll portal reads the latest monitoring report from the
+[`status` branch](https://raw.githubusercontent.com/openssbd/openssbd.github.io/status/status.json).
+It displays external connectivity observations and treats reports older than
+90 minutes as unknown. Edit the portal copy in [`index.md`](index.md) and the
+manual service announcement in [`_includes/announcement.md`](_includes/announcement.md).
+
+### Local preview
+
+Install Ruby 3.3 and Bundler, then run these commands from the repository root.
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+Open [the local portal](http://localhost:4000/). To build the site without
+starting a server, run `bundle exec jekyll build`. The generated site is in
+`_site/`. The status panel uses the public endpoint during local preview.
+
+### GitHub Pages setup
+
+When ready to publish, open **Settings → Pages** and choose **Deploy from a
+branch**, then select **main** and **/(root)** as the publishing source. Portal
+builds use `main`, and monitoring reports continue to be published separately
+to `status`. [GitHub Pages publishing setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
 ## Service connectivity monitoring
 
 The checker makes an HTTP GET request for each configured service. It follows HTTP
