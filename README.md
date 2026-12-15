@@ -78,6 +78,19 @@ In the repository's **Actions** tab, select **Check SSBD services**, then
 `github-actions`, prints the JSON in the **Display observation** step, and
 attaches `status.json` in the **status** artifact on the run summary.
 
+The workflow also publishes the report with the built-in `GITHUB_TOKEN` and
+`contents: write` permission. The first publication creates the orphan
+`status` branch with only `status.json`. Each later publication appends a commit
+to that branch with a fast-forward push. The `main` branch holds the source code
+and portal content, and publication updates only `status`.
+
+Workflow runs queue so only one run can publish at a time. Reports that include
+unreachable services are published. If the checker exits with an error, the
+previous report stays published.
+
+After the first successful publication, the latest report is available at the
+[public JSON endpoint](https://raw.githubusercontent.com/openssbd/openssbd.github.io/status/status.json).
+
 ### Tests
 
 Run the unit tests from the repository root with the same Python environment.
