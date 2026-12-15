@@ -23,7 +23,15 @@
   </header>
   <main class="container">
     <p class="prototype">Prototype — Under development</p>
-    {{ content }}
+    {% include service-status.html %}
+    <div class="content-grid">
+      <div class="main-copy">
+        {{ content }}
+      </div>
+      <aside class="sidebar" aria-label="Related resources">
+        {% include introduction-video.html %}
+      </aside>
+    </div>
   </main>
 </body>
 </html>

@@ -97,15 +97,18 @@ h1 {
 
 .section-intro {
   max-width: 44rem;
-  margin: 0.6rem 0 1.4rem;
+  margin: 1rem 0 0.55rem;
   color: var(--muted);
 }
 
-.status-grid {
+.content-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   align-items: start;
-  gap: 1rem;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
 }
 
 .status-panel,
@@ -163,6 +166,7 @@ h1 {
 }
 
 .announcement {
+  margin-top: 1rem;
   padding: 0.85rem 1rem 1rem;
   border-top: 2px solid var(--orange);
   background: #fafafa;
@@ -179,18 +183,41 @@ h1 {
   font-size: 0.875rem;
 }
 
-main > h2 {
-  margin: 2rem 0 0.5rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
+.main-copy > h2,
+.intro-video h2 {
+  margin: 0 0 0.5rem;
   font-size: 1.45rem;
   letter-spacing: -0.02em;
 }
 
-main > h2 + p {
+.main-copy > h2:not(:first-child) {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.main-copy > h2 + p {
   max-width: 44rem;
   margin: 0;
   color: var(--muted);
+}
+
+.sidebar {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.intro-video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.intro-video p {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 42rem) {
@@ -198,7 +225,7 @@ main > h2 + p {
     width: calc(100% - 2rem);
   }
 
-  .status-grid {
+  .content-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -2,8 +2,6 @@
 layout: portal
 ---
 
-{% include service-status.html %}
-
 ## About SSBD
 {: #about-ssbd }
 
