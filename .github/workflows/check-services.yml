@@ -1,0 +1,31 @@
+name: Check SSBD services
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Check timestamp
+        run: date -u
+
+      - name: Check DNS resolution
+        run: |
+          getent ahosts ssbd.riken.jp || true
+
+      - name: Check HTTPS connectivity
+        run: |
+          curl \
+            --verbose \
+            --connect-timeout 10 \
+            --max-time 20 \
+            --location \
+            --output /dev/null \
+            --write-out '\nHTTP status: %{http_code}\nRemote IP: %{remote_ip}\nDNS lookup: %{time_namelookup}s\nTCP connect: %{time_connect}s\nTLS handshake: %{time_appconnect}s\nTotal time: %{time_total}s\n' \
+            https://ssbd.riken.jp/
