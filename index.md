@@ -11,6 +11,8 @@ Metadata can be submitted by email using an Excel template.
 
 [Share your data on SSBD:repository](/submission/)
 
+SSBD:repository FAQ — [English]({{ '/faq/' | relative_url }}) · <a href="{{ '/faq/ja/' | relative_url }}" lang="ja" hreflang="ja">日本語</a>
+
 ## About SSBD
 {: #about-ssbd }
 

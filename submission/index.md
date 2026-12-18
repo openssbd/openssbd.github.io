@@ -13,6 +13,8 @@ SSBD:repository accepts a wide range of bioimaging data, including microscopy im
 
 A DOI can be assigned to each project. Datasets are published under Creative Commons licenses. The repository is free to use.
 
+SSBD:repository FAQ — [English]({{ '/faq/' | relative_url }}) · <a href="{{ '/faq/ja/' | relative_url }}" lang="ja" hreflang="ja">日本語</a>
+
 ## 1. Submit your essential metadata
 
 The online submission system is currently unavailable from outside RIKEN.

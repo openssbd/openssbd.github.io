@@ -4,11 +4,22 @@ SSBD Portal and Service Status
 
 ## Portal
 
-The single-page Jekyll portal reads the latest monitoring report from the
+The Jekyll portal home page reads the latest monitoring report from the
 [`status` branch](https://raw.githubusercontent.com/openssbd/openssbd.github.io/status/status.json).
 It displays external connectivity observations and treats reports older than
 90 minutes as unknown. Edit the portal copy in [`index.md`](index.md) and the
 manual service announcement in [`_includes/announcement.md`](_includes/announcement.md).
+
+### SSBD:repository FAQ
+
+- `/faq/` serves the English FAQ from [`faq/index.md`](faq/index.md).
+- `/faq/ja/` serves the Japanese FAQ from [`faq/ja/index.md`](faq/ja/index.md).
+
+Both pages use the shared `page` layout and set their language in YAML front
+matter. The portal home page and data submission page link to both versions.
+Each FAQ has a language switch and a table of contents for its section headings.
+When changing a section heading, update its table of contents link and verify
+the generated anchor in the local build.
 
 ### Local preview
 
