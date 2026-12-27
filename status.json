@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "observed_at": "2026-12-27T10:04:41.916565Z",
+  "observed_at": "2026-12-27T16:56:11.225106Z",
   "observer": "github-actions",
   "services": [
     {
@@ -9,10 +9,10 @@
       "url": "https://ssbd.riken.jp/",
       "status": "unreachable",
       "http_status": null,
-      "dns_lookup_seconds": 0.108691,
+      "dns_lookup_seconds": 0.173512,
       "tcp_connect_seconds": 0.0,
       "tls_handshake_seconds": 0.0,
-      "total_seconds": 10.002173,
+      "total_seconds": 10.002625,
       "remote_ip": null,
       "curl_exit_code": 28,
       "curl_error": "Connection timed out after 10002 milliseconds"
